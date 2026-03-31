@@ -302,8 +302,11 @@ async function runCheck() {
   const icon = document.getElementById('refresh-icon');
   icon.classList.add('refresh-spin');
   try {
-    const res = await fetch(BASE+'/prices');
-    prices = await res.json();
+    const [eur, xmr] = await Promise.all([
+      fetch('https://api.frankfurter.app/latest?from=EUR&to=USD').then(r=>r.json()),
+      fetch('https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=usd').then(r=>r.json())
+    ]);
+    prices = { EURUSD: eur.rates.USD, XMRUSD: xmr.monero.usd };
     const now = new Date();
     document.getElementById('status-txt').textContent = 'Update ' + now.toLocaleTimeString('de-DE');
     const grid = document.getElementById('pair-grid');

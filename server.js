@@ -12,11 +12,11 @@ const PAIRS = {
 
 async function fetchPrices() {
   const [e, x] = await Promise.all([
-    fetch('https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X?interval=1m&range=1d', { headers: { 'User-Agent': 'Mozilla/5.0' } }).then(r => r.json()),
+    fetch('https://api.frankfurter.app/latest?from=EUR&to=USD').then(r => r.json()),
     fetch('https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=usd').then(r => r.json())
   ]);
   return {
-    EURUSD: e.chart.result[0].meta.regularMarketPrice,
+    EURUSD: e.rates.USD,
     XMRUSD: x.monero.usd
   };
 }
